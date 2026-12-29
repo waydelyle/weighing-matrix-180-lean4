@@ -1,0 +1,23 @@
+{
+  "title": "Complete Order-180 Weighing Matrix Closure (181 of 181 Weights) and Formal Lean 4 Proof of the Weighing Matrix Conjecture at m = 45",
+  "upload_type": "dataset",
+  "description": "Explicit construction, independent exact C++20 verification, and complete formal Lean 4.36.0 + Mathlib proof of the Weighing Matrix Conjecture at order n = 180 = 4 * 45 for all 181 weights w in {0, 1, ..., 180}, with zero sorry, standard axioms only, 181 primary matrices plus 2 provably inequivalent alternate witnesses at weights 167 and 168.",
+  "creators": [
+    {
+      "name": "Lyle, Wayde",
+      "affiliation": "Independent (Isle of Man)"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "weighing matrices",
+    "Weighing Matrix Conjecture",
+    "order 180",
+    "Goethals-Seidel array",
+    "orthogonal designs",
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "combinatorial designs"
+  ]
+}

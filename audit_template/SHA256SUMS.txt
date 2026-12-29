@@ -1,0 +1,2 @@
+84c36fc24a031b76df3730d676ace824eb26f9283b17eabd29df6e4cc2643d83  Challenge.lean
+0a60aef79ee0bbdab52d975c51945fcb37ee2d892f3831cb7df56f75e985d8cf  comparator.json

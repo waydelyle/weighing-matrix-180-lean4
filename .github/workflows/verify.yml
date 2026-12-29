@@ -1,0 +1,50 @@
+name: Verify Order 180 Weighing Matrices
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  LEAN_NUM_THREADS: 4
+  OPENBLAS_NUM_THREADS: 4
+  OMP_NUM_THREADS: 4
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify certificate generation and matrix decoding
+        run: |
+          python3 scripts/generate.py --check
+          python3 scripts/decode_check.py
+
+      - name: Compile and run C++20 corpus verifier
+        run: |
+          g++ -std=c++20 -O3 -Wall -Wextra -Werror verification/verify_corpus.cpp -o /tmp/verify_corpus
+          /tmp/verify_corpus matrices
+
+      - name: Install Elan and Bubblewrap
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap curl
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Lean 4 proof and replay kernel checker
+        run: |
+          lake exe cache get
+          lake --wfail build
+          for file in Solution.lean WM/*.lean; do
+            mod=$(printf '%s' "${file%.lean}" | tr / .)
+            lake env leanchecker -v "$mod"
+          done
+
+      - name: Run sandboxed Lake challenge comparator
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          python3 scripts/comparator.py
