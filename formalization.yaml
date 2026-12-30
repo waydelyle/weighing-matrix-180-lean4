@@ -1,0 +1,233 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Complete Order-180 Weighing Matrix Closure (m = 45)"
+  description: >-
+    Complete Lean 4.36.0 + Mathlib formal proof of the Weighing Matrix
+    Conjecture at order n = 180 = 4 * 45: for every weight w in {0, 1, ..., 180},
+    there exists a 180 x 180 matrix W with entries in {-1, 0, 1} satisfying
+    W * W^T = w * I_180. The development proves both the natural-number instance
+    (matching FormalConjectures/Wikipedia/WeighingMatrix.lean definitionally) and
+    the equivalent integer-weight statement using compact algebraic certificates
+    (Goethals-Seidel arrays over finite abelian groups, amicable weighted
+    orthogonal design plug-ins, Paley matrices, and Kronecker products) checked
+    directly in the Lean kernel with zero sorry and standard axioms only. This
+    settles the finite instance m = 45; the general conjecture for all m >= 1
+    remains open.
+  authors:
+    - "Wayde Lyle"
+  license: "MIT"
+  responsible_maintainers:
+    - "Wayde Lyle"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B20", "05B30", "15B34"]
+
+sources:
+  - title: "Complete order-180 weighing matrix closure (181 of 181 weights) including frontier weights 167, 168, 173, 175, 176, 177"
+    authors:
+      - "Wayde Lyle"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First complete machine-checked closure of all 181 weights at order 180,
+      combining 4 newly constructed frontier novelty candidates (w in {167, 168,
+      173, 176}) and 2 classical Wallis/Baumert-Hall Table-3 gap closures
+      (w in {175, 177}) with 175 weights from classical constructions, Perreault's
+      Table 3, Nakanoh's order-196 repository, and the author's prior partial
+      order-180 archive. None of {167, 168, 173, 176} appeared in the published
+      tables, public repositories, or arXiv preprints surveyed as of December
+      2026; worldwide historical priority is not claimed. See README.md,
+      NOTICE.md, and paper/FINAL_REPORT.md for the exact 8-class provenance
+      partition.
+  - title: "Orthogonal Designs: Quadratic Forms and Hadamard Matrices"
+    authors:
+      - "Anthony V. Geramita"
+      - "Jennifer Seberry"
+    type: "book"
+    location: "Lecture Notes in Pure and Applied Mathematics 45, Marcel Dekker, New York, 1979"
+    relationship: "background"
+    note: "Standard reference for weighing matrices, orthogonal designs, and the Weighing Matrix Conjecture."
+  - title: "A skew Hadamard matrix of order 36"
+    authors:
+      - "Jean-Marie Goethals"
+      - "Johan Jacob Seidel"
+    type: "paper"
+    location: "J. Austral. Math. Soc. 11 (1970), 343-344"
+    relationship: "background"
+    note: "Origin of the Goethals-Seidel array construction formalized in WM/GS.lean."
+  - title: "A new construction for Hadamard matrices"
+    authors:
+      - "Leonard D. Baumert"
+      - "Marshall Hall Jr."
+    type: "paper"
+    location: "Bull. Amer. Math. Soc. 71 (1965), 169-170"
+    relationship: "background"
+    note: "Baumert-Hall orthogonal design arrays used in the weighted OD plug-in theorem WM/OD.lean."
+  - title: "On orthogonal matrices"
+    authors:
+      - "Raymond E. A. C. Paley"
+    type: "paper"
+    location: "J. Math. Phys. 12 (1933), 311-320"
+    relationship: "background"
+    note: "Paley conference and Hadamard constructions used for weights 178, 179, and 180 in WM/Paley.lean."
+  - title: "A SAT+CAS approach to finding good matrices: New examples and counterexamples"
+    authors:
+      - "Curtis Bright"
+      - "Dragomir Z. Djokovic"
+      - "Ilias Kotsireas"
+      - "Vijay Ganesh"
+    id: "https://arxiv.org/abs/1811.05094"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Documents J. Wallis (Seberry) (1970) odd-order good matrices up to order
+      15, whose zero-diagonal skew-block substitution into Baumert-Hall arrays
+      accounts for the classical W(4tm, t(4m - 1)) closures at weights 165, 171,
+      175, and 177.
+  - title: "Weighing matrices of order 160 and frontier inventory (orders 164-196)"
+    authors:
+      - "Mik Perreault"
+    id: "https://github.com/mik-tf/weighing-matrices-160/blob/bf611c29a57fb34a79fbf40717e1a2ff5754daf3/data/gs-witnesses-frontier-164-196.txt"
+    type: "other"
+    relationship: "other"
+    note: >-
+      Supplies the Table 3 benchmark inventory for order 180 (97 classical and 8
+      Goethals-Seidel weights) and the cyclic C_45 Goethals-Seidel witness for
+      w = 169.
+  - title: "Weighing matrix certificates at order 196 (including order-180 certificates)"
+    authors:
+      - "nakanoh"
+    id: "https://github.com/nakanoh/weighing-matrix-196/tree/2dc21fa5594733cb9567514b307171510196a387"
+    type: "other"
+    relationship: "other"
+    note: "Supplies prior certificates for 19 order-180 weights recorded in NOTICE.md."
+  - title: "Weighing Matrices of Order 180 (Prior Partial 175/181 Archive)"
+    authors:
+      - "Wayde Lyle"
+    id: "https://doi.org/10.5281/zenodo.25766201"
+    location: "https://github.com/waydelyle/weighing-matrices-order-180"
+    type: "other"
+    relationship: "other"
+    note: >-
+      Prior partial order-180 repository by the same author supplying 70 primary
+      C_3^2 x C_5 Goethals-Seidel witnesses, 6 elementary/reclassified weights,
+      and 3 order-90 doubling weights; w = 165 and w = 171 are retroactively
+      reclassified here as classical Wallis/Baumert-Hall consequences.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/WeighingMatrix.lean"
+    relationship: "builds-on"
+    note: >-
+      WeighingMatrix.IsWeighingMatrix in Challenge.lean and WM/Basic.lean is
+      adapted from this Apache-2.0 file; weighing_matrix_conjecture_m45 proves
+      the m = 45 instance of weighing_matrix_conjecture.
+  - id: "https://github.com/nakanoh/weighing-matrix-200/tree/e67fecd16c13613e62ac5ff55c922ad751d3c6ba"
+    relationship: "independent"
+    note: >-
+      Order-200 weighing matrix Lean 4 formalization that informed the integer
+      signature convention weighing_matrix_180_int, certificate regeneration
+      pattern, and independent audit layout.
+
+status:
+  scope: >-
+    Proves existence of a weighing matrix W(180, w) for every weight
+    w in {0, 1, ..., 180} (the m = 45 instance of the Weighing Matrix
+    Conjecture) in both natural-number (weighing_matrix_conjecture_m45) and
+    integer-weight (weighing_matrix_180_int) forms. Does not prove the general
+    conjecture for arbitrary m >= 1. Solution.lean additionally exports two
+    certified alternate existence witnesses (WeighingMatrix.w167_cyclic and
+    WeighingMatrix.w168_od12) that are not listed in comparator.json; Hadamard
+    inequivalence of those dual witnesses is verified outside Lean in
+    verification/verify_corpus.cpp and scripts/decode_check.py.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["LLM coding and reasoning agents (Claude and Gemini families)"]
+      framework: "T3 Code / local agent orchestration"
+      tool_setup: >-
+        AI-assisted combinatorial witness search (C++/Python solvers for
+        coupled and low-symmetry Goethals-Seidel arrays and weighted orthogonal
+        designs), Lean 4.36.0 proof engineering and certificate-generator
+        scripting, and independent verification tooling, all under human
+        direction and audit.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local macOS workstation (Apple Silicon)"
+      prompting_notes: >-
+        Iterative search, algebraic reduction (Mod 4 zero-parity analysis,
+        order-4 multiplier coupling, amicable weighted OD plug-ins), and Lean 4
+        kernel-checked formalization without native_decide or custom axioms.
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: >-
+        Human problem selection, provenance auditing against Perreault Table 3
+        and prior repositories, retroactive classical reclassification of
+        weights 165, 171, 175, and 177, statement audit against Formal
+        Conjectures, and final release review.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local macOS workstation (Apple Silicon)"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Human-directed, AI-assisted mathematical discovery and formalization by
+    Wayde Lyle. Every formal theorem is mechanically checked by Lean 4.36.0
+    (with zero sorry, zero native_decide, and standard axioms only) and
+    independently cross-checked by standalone exact 64-bit C++20 matrix
+    verification over all 183 exported matrices.
+
+fidelity:
+  divergences: >-
+    None for the m = 45 instance: WeighingMatrix.IsWeighingMatrix matches
+    FormalConjectures/Wikipedia/WeighingMatrix.lean definitionally. Scope is
+    strictly limited to order n = 180 (m = 45); the general conjecture for all
+    m >= 1 remains open. Hadamard inequivalence of the dual witnesses at
+    w = 167 and w = 168 is verified in C++20 and Python rather than inside Lean.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Wayde Lyle"
+  notes: >-
+    Self-assessed before Palomar submission. Verified locally on Lean 4.36.0 +
+    Mathlib v4.36.0 via lake --wfail build (WM and Solution), lake build
+    Challenge, lake comparator with independent kernels (con-ron and nanoda_bin),
+    leanchecker -v on all 15 proof modules, scripts/generate.py --check,
+    scripts/decode_check.py, verification/verify_corpus.cpp (183/183 matrices,
+    5/5 negative controls), and PalomarSubmission metadata and source
+    requirement checks. No external peer review has been conducted.
+
+alignment:
+  namespace: "WeighingMatrix"
+  statements:
+    - source: "Weighing Matrix Conjecture at order n = 180 (m = 45); FormalConjectures/Wikipedia/WeighingMatrix.lean"
+      lean: "WeighingMatrix.weighing_matrix_conjecture_m45"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves forall w <= 4 * 45, exists W, IsWeighingMatrix (n := 4 * 45) w W,
+        using the exact IsWeighingMatrix definition from Formal Conjectures.
+    - source: "Order-180 Weighing Matrix Conjecture (integer-weight signature matching nakanoh/weighing-matrix-200)"
+      lean: "WeighingMatrix.weighing_matrix_180_int"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Equivalent integer-weight formulation for 0 <= w <= 180 with the
+        entry constraint and Gram identity W * W.transpose = w • 1 stated
+        inline.
+
+acknowledgements: >-
+  Mathlib4 (v4.36.0), Lean 4 (v4.36.0), Google DeepMind Formal Conjectures
+  (Apache-2.0 statement definition), Mik Perreault (order-180 Table 3 inventory
+  and w = 169 witness), and nakanoh (prior order-180 certificates and order-200
+  formalization design).

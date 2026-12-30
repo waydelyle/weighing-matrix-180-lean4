@@ -4,7 +4,6 @@ defaultTargets = ["WM", "Solution"]
 moreLeanArgs = ["-j1"]
 
 [leanOptions]
-warningAsError = true
 autoImplicit = false
 
 [[require]]
@@ -15,6 +14,13 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 [[lean_lib]]
 name = "WM"
 globs = ["WM.+"]
+leanOptions = { warningAsError = true }
 
 [[lean_lib]]
 name = "Solution"
+roots = ["Solution"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
